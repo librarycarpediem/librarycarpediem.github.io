@@ -99,7 +99,7 @@ function render(){
   $('#filters').replaceChildren(el('div',{className:'group'},...CATS.map(([l,f])=>{const b=el('button',{className:'tag',onclick:()=>{sel.has(l)?sel.delete(l):sel.add(l);render();pump()}},el('span',{textContent:l}),el('span',{textContent:lib.clips.filter(c=>f(c)&&match(c,l)).length}));b.setAttribute('aria-pressed',sel.has(l));return b})));
   const act=(l,f)=>el('button',{className:'view',textContent:l,onclick:f});
   const n=unseen(),log=act('Hoạt động',history);if(n)log.append(el('span',{className:'badge',textContent:n>99?'99+':n}));
-  $('#who').replaceChildren(...(user?[log,el('p',{textContent:lib.me.name||''}),...(lib.me.owner?[act('Thành viên',members)]:[]),act('Đổi mật khẩu',()=>gate('pass')),act('Đăng xuất',async()=>{await forget();enter()})]:[act('Đăng nhập',()=>gate('login'))]));
+  $('#who').replaceChildren(...(user?[log,el('p',{textContent:lib.me.name||''}),...(lib.me.owner?[act('Thành viên',members)]:[]),act('Kết nối máy',pair),act('Đổi mật khẩu',()=>gate('pass')),act('Đăng xuất',async()=>{await forget();enter()})]:[act('Đăng nhập',()=>gate('login'))]));
   const list=lib.clips.filter(c=>match(c)).sort((a,b)=>hit(b)-hit(a)),on=$('#q').value||sel.size||only;
   $('#count').textContent=list.length+' clip'+(only?' từ '+(lib.sources.find(s=>s.id===only)?.title||'video này'):'');$('#clear').hidden=!on;
   const k=$('#okall');k.hidden=!(view==='pending'&&list.length>1);k.textContent=`Duyệt cả ${list.length} clip`;k.onclick=()=>confirm(`Duyệt ${list.length} clip đang hiện để cả team xem được?`)&&approve(list);
@@ -139,7 +139,7 @@ function links(){
   const jump=id=>{$('#dlg').close();view=lib.clips.some(c=>c.sourceId===id&&c.state==='Đã duyệt')?'all':'pending';only=id;sel.clear();$('#q').value='';render();pump()},can=id=>id&&lib.clips.some(c=>c.sourceId===id&&(c.state==='Đã duyệt'||c.state==='Chờ duyệt'));
   const draw=()=>{list.replaceChildren(...(lib.links.length?lib.links.map(l=>{
       const hint=l.state==='Đã xử lý'&&!can(l.sourceId)?' (clip đang chờ duyệt)':'';
-      return el('li',{},el('div',{},el('p',{},link(l.url)),el('p',{className:'dim',textContent:[l.mine?'Bạn gửi':l.by+' gửi',day(l.at),l.note].filter(Boolean).join(', ')}),el('p',{className:l.state==='Lỗi'?'err':'',textContent:l.state+hint+(l.result?': '+l.result:'')})),
+      return el('li',{},el('div',{},el('p',{},link(l.url)),el('p',{className:'dim',textContent:[l.mine?'Bạn gửi':l.by+' gửi',day(l.at),l.note].filter(Boolean).join(', ')}),el('p',{className:l.state==='Lỗi'?'err':'',textContent:l.state+(l.worker?': '+l.worker+' đang làm':'')+hint+(l.result?': '+l.result:'')})),
         el('div',{className:'row'},can(l.sourceId)&&el('button',{textContent:'Xem clip',onclick:()=>jump(l.sourceId)}),l.state==='Lỗi'&&el('button',{textContent:'Thử lại',onclick:async e=>{e.target.disabled=true;try{await api('link.set',{id:l.id,to:'wait'});await refresh(true);draw()}catch(x){toast(x.message);e.target.disabled=false}}})))}):[el('li',{},el('p',{className:'dim',textContent:'Chưa có link nào.'}))]))};
   const f=el('form',{className:'f',onsubmit:async e=>{e.preventDefault();b.disabled=true;out.replaceChildren();const bad=[];let sent=0;
     for(const u of [...new Set(url.value.split(/\s+/).filter(Boolean))]){b.textContent='Đang gửi...';const say=(m,k)=>out.append(el('p',{},m,k||null));
@@ -159,6 +159,20 @@ function history(){
   const row=x=>{const c=x.clip&&lib.clips.find(c=>c.id===x.clip);return el('li',{},el('div',{},el('p',{},el('b',{textContent:x.mine?'Bạn':x.by}),' '+x.act[0].toLowerCase()+x.act.slice(1)+(x.what?': ':''),link(/^https:/.test(x.what)?x.what:'',x.what||' ')),el('p',{className:'dim',textContent:[day(x.at),x.note].filter(Boolean).join(', ')})),
     el('div',{className:'row'},!x.mine&&since&&x.at>since&&el('span',{className:'badge',textContent:'Mới'}),c&&el('button',{textContent:'Xem clip',onclick:()=>open(c)})))};
   show(el('div',{className:'pan'},x(),el('h2',{id:'dt',textContent:'Hoạt động của team'}),el('ul',{className:'list'},...(lib.log.length?lib.log.map(row):[el('li',{},el('p',{className:'dim',textContent:'Chưa có hoạt động nào.'}))]))));render()}
+
+// ===== Kết nối máy để tự xử lý link bằng Claude =====
+const setup=code=>`Cài bộ xử lý link Thư viện scene trên máy này giúp tôi, làm hết từ đầu đến cuối.
+1. Tìm file bo-xu-ly.zip tôi vừa kéo vào chat. Không đọc được file đính kèm thì tìm trong thư mục Downloads và Desktop.
+2. Giải nén để có thư mục bo-xu-ly nằm ngay trong thư mục người dùng của tôi (Windows: %USERPROFILE%\\bo-xu-ly), không đặt trong OneDrive. Nếu đã có thư mục này thì chỉ ghi đè file của bộ công cụ, giữ nguyên ket-noi.json và lam-viec.
+3. Đọc CLAUDE.md trong thư mục đó và làm theo phần "Cài trọn gói". Tôi đồng ý cho cài Node, ffmpeg và yt-dlp nếu máy còn thiếu.
+4. Mã kết nối của tôi: ${code}
+5. Xong thì báo ngắn gọn, cho tôi xem hàng đợi rồi hỏi tôi muốn làm link nào.`;
+function pair(){
+  const out=el('div'),b=el('button',{className:'main',textContent:'Tạo câu lệnh cài đặt',onclick:async()=>{b.disabled=true;try{const {code}=await api('pair.new'),msg=setup(code);
+      out.replaceChildren(el('pre',{className:'cmd',textContent:msg}),el('button',{className:'main',textContent:'Copy câu lệnh',onclick:()=>copy(msg,'Đã copy. Dán vào Claude Code cùng file bo-xu-ly.zip.')}),el('p',{className:'dim',textContent:'Trong câu có mã kết nối riêng của bạn: dùng một lần, hết hạn sau 30 phút. Đừng gửi cho người khác.'}))}catch(e){if(token)toast(e.message)}b.disabled=false}}),
+    off=el('button',{className:'del',textContent:'Ngắt mọi máy của tôi',onclick:async()=>{if(!confirm('Ngắt mọi máy đã kết nối bằng tài khoản của bạn?'))return;off.disabled=true;try{await api('pair.off');out.replaceChildren();toast('Đã ngắt. Muốn dùng lại thì tạo câu lệnh mới.')}catch(e){if(token)toast(e.message)}off.disabled=false}});
+  show(el('div',{className:'pan'},x(),el('h2',{id:'dt',textContent:'Kết nối máy'}),el('p',{textContent:'Để Claude trên máy bạn nhận link trong hàng đợi, cắt clip và đưa lên đây dưới tên bạn.'}),
+    el('ol',{},...['Bấm tạo câu lệnh rồi copy.','Mở Claude Code, kéo file bo-xu-ly.zip vào ô chat.','Dán câu lệnh và gửi. Claude tự làm phần còn lại.'].map(t=>el('li',{textContent:t}))),el('div',{className:'row'},b,off),out))}
 
 // ===== Thành viên (chủ web) =====
 function members(){
