@@ -14,6 +14,7 @@ const norm=s=>s.toLowerCase().replace(/đ/g,'d').normalize('NFD').replace(/\p{M}
 const sec=n=>n.toLocaleString('vi-VN',{maximumFractionDigits:1})+' giây';
 const EMPTY={me:{guest:true},clips:[],sources:[],favs:[],links:[],users:[],log:[]};
 let lib=EMPTY,view='all',sel=new Set,only='',hit=()=>1,tt,token=localStorage.tk||'';
+const BUILD=new URL(document.currentScript.src).searchParams.get('v')||'';
 const STORE='clip-1',day=s=>s?new Date(s).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
 const src=c=>lib.sources.find(s=>s.id===c.sourceId)||{};
 const isFav=c=>lib.favs.includes(c.id);
@@ -182,9 +183,13 @@ async function gate(kind,msg){
   if(kind==='login'&&!msg)api('status').then(s=>{if(s.firstRun&&!token&&!g.hidden)gate('first')}).catch(()=>{})}
 function enter(){$('#gate').hidden=true;$('#gate').replaceChildren();$('#app').hidden=false;render();if(!lib.clips.length)$('#grid').replaceChildren(el('p',{className:'empty',textContent:'Đang mở thư viện...'}));refresh()}
 
+// GitHub cho trình duyệt giữ bản cũ 10 phút, nên tự hỏi xem có bản mới không. Đang không làm gì thì tự tải lại.
+async function newer(first){
+  if(!BUILD)return;try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'}),v=r.ok?(await r.text()).trim():'';if(!v||v===BUILD||sessionStorage.upd===v)return;
+    const go=()=>{sessionStorage.upd=v;location.replace(location.pathname+'?v='+v)};if(first)go();else toast('Web vừa có bản mới.',['Tải lại',go])}catch{}}
 $('#dlg').onclose=()=>{if($('#dlg').open)return;const t=$('#toast');document.body.append(t);$('#dlg').replaceChildren()};$('#dlg').onclick=e=>{if(e.target===$('#dlg'))$('#dlg').close()};
 let qt;$('#q').oninput=()=>{render();clearTimeout(qt);qt=setTimeout(pump,400)};$('#clear').onclick=()=>{$('#q').value='';sel.clear();only='';render();pump()};$('#send').onclick=()=>lib.me.guest?gate('login','Đăng nhập để gửi link vào thư viện.'):links();
-const awake=()=>{if(!document.hidden&&!$('#app').hidden)refresh(true)};document.addEventListener('visibilitychange',awake);setInterval(awake,120000);
+const awake=()=>{if(!document.hidden&&!$('#app').hidden){refresh(true);newer()}};document.addEventListener('visibilitychange',awake);setInterval(awake,120000);
 // Chưa đăng nhập vẫn xem được clip đã duyệt.
 try{const l=JSON.parse(localStorage.lib);if(l&&l.log&&!l.me.guest===!!token)lib=l}catch{}
-enter();
+enter();newer(true);
