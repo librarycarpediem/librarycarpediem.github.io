@@ -23,7 +23,7 @@ main{padding:20px 24px 80px;min-width:0}
 .prog{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--mark);transform:scaleX(0);transform-origin:left}
 .card h3{font-size:15px;line-height:1.35;margin:9px 0 0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .acts{position:absolute;top:8px;right:8px;display:flex;gap:6px;opacity:0}.card:hover .acts,.card:focus-within .acts{opacity:1}
-.acts button{background:#111e;padding:5px 10px;font-size:13px}.acts .main{background:var(--mark)}.fav{color:var(--mark)}
+.acts button{background:#111e;padding:5px 10px;font-size:13px}.fav{color:var(--mark)}
 .star{position:absolute;top:8px;left:8px;background:var(--mark);color:var(--ink);border-radius:4px;padding:1px 7px;font-size:13px;font-weight:600;pointer-events:none}
 @media(hover:none){.acts{opacity:1}}
 .empty{padding:60px 0;color:var(--dim);max-width:46ch}
