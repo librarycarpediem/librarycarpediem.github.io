@@ -48,3 +48,5 @@ textarea,.f input{font:inherit;color:inherit;width:100%;background:var(--side);b
 @media(max-width:760px){.app{align-content:start}aside{display:block}.who{display:flex;gap:4px;padding-top:8px;overflow-x:auto;align-items:center}.who p{margin:0 6px;flex:none}.who button{width:auto;flex:none}textarea,input{font-size:16px!important}#q{flex-basis:150px}.pan{padding:18px 16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 a{color:inherit}
+.pick{background:var(--up);border-radius:8px;padding:12px 14px;margin:10px}.pick input{width:100%;margin:10px 0 0;accent-color:var(--mark);padding:0}.pick .row{margin-top:10px}.pick button:not(.main){background:#43484e}
+.left{min-width:0}.left:has(.pick) video{max-height:calc(100dvh - 290px)}.pick p{margin:0}
