@@ -71,10 +71,10 @@ async function clean(){const ok=new Set(lib.clips.flatMap(c=>['p','v','f'].map(k
 function toast(m,...b){clearTimeout(tt);const t=$('#toast');t.replaceChildren(el('span',{textContent:m}),...b.map(([l,f])=>el('button',{textContent:l,onclick:()=>{t.hidden=true;f()}})));($('#dlg').open?$('#dlg'):document.body).append(t);t.hidden=false;tt=setTimeout(()=>t.hidden=true,b.length?9000:4500)}
 async function copy(s,m){try{await navigator.clipboard.writeText(s);toast(m)}catch{toast('Trình duyệt chặn copy. Hãy bấm lại một lần nữa.')}}
 async function fav(c){const on=!isFav(c),set=v=>{lib.favs=lib.favs.filter(x=>x!==c.id);if(v)lib.favs.push(c.id);lib.rev='';keep();render()};set(on);try{await api('fav',{id:c.id,on})}catch(e){if(token){set(!on);toast('Chưa lưu được: '+e.message)}}}
-async function review(list,to,reason){const S={ok:'Đã duyệt',trash:'Thùng rác',pending:'Chờ duyệt'},old=list.map(c=>[c,c.state,c.reason]);list.forEach(c=>{c.state=S[to];if(reason!==undefined)c.reason=reason;if(to!=='trash')c.reason=''});lib.rev='';render();
-  try{await api('review',{ids:list.map(c=>c.id),to,reason});keep();return true}catch(e){old.forEach(([c,s,r])=>{c.state=s;c.reason=r});render();if(token)toast('Chưa lưu được: '+e.message)}}
+async function review(list,to,reason){list.forEach(c=>c.by=lib.me.name);const S={ok:'Đã duyệt',trash:'Thùng rác',pending:'Chờ duyệt'},old=list.map(c=>[c,c.state,c.reason]);list.forEach(c=>{c.state=S[to];if(reason!==undefined)c.reason=reason;if(to!=='trash')c.reason=''});lib.rev='';render();
+  try{if(lib.me.owner)await api('review',{ids:list.map(c=>c.id),to,reason});else{await api('trash',{id:list[0].id,undo:to!=='trash',reason});if(to!=='trash')refresh(true)}keep();return true}catch(e){old.forEach(([c,s,r])=>{c.state=s;c.reason=r});render();if(token)toast('Chưa lưu được: '+e.message)}}
 async function trash(c){const was=c.state;$('#dlg').close();if(!await review([c],'trash'))return;const why=r=>[r,async()=>{if(await review([c],'trash',r))toast('Đã ghi lý do: '+r)}];
-  toast('Đã chuyển vào thùng rác. Vì sao?',why('Không đẹp'),why('Trùng kiểu'),why('Cắt chưa chuẩn'),['Hoàn tác',()=>review([c],was==='Đã duyệt'?'ok':'pending')])}
+  toast(lib.me.owner?'Đã chuyển vào thùng rác. Vì sao?':'Đã xóa khỏi thư viện của cả team. Vì sao?',why('Không đẹp'),why('Trùng kiểu'),why('Cắt chưa chuẩn'),['Hoàn tác',()=>review([c],was==='Đã duyệt'?'ok':'pending')])}
 const approve=async list=>{if(await review(list,'ok'))toast(list.length>1?`Đã duyệt ${list.length} clip. Cả team xem được rồi.`:'Đã duyệt. Cả team xem được rồi.')};
 function render(){
   const own=lib.me.owner;hit=search();
@@ -89,7 +89,7 @@ function render(){
   $('#grid').replaceChildren(...(list.length?list.map(card):[el('p',{className:'empty',textContent:on?'Không có clip nào khớp. Thử bỏ bớt bộ lọc hoặc tìm từ khác.':view==='trash'?'Thùng rác đang trống.':view==='pending'?'Không có clip nào chờ duyệt.':view==='fav'?'Chưa có clip yêu thích. Rê chuột vào clip rồi bấm Thích.':'Chưa có clip nào được duyệt.'})]));paint()}
 function acts(c,done=()=>{}){const b=(l,f,k='')=>el('button',{className:k,textContent:l,onclick:()=>{done();f()}}),own=lib.me.owner;
   if(c.state==='Thùng rác')return[b('Khôi phục',()=>review([c],'pending'))];
-  return[c.state==='Chờ duyệt'?b('Duyệt',()=>approve([c]),'main'):b(isFav(c)?'Bỏ thích':'Thích',()=>fav(c),isFav(c)?'fav':''),own&&b('Xóa',()=>trash(c),'del')].filter(Boolean)}
+  return[c.state==='Chờ duyệt'?b('Duyệt',()=>approve([c]),'main'):b(isFav(c)?'Bỏ thích':'Thích',()=>fav(c),isFav(c)?'fav':''),b('Xóa',()=>trash(c),'del')].filter(Boolean)}
 function card(c){
   const info=[sec(c.duration),...c.transition,...c.motion].join(', '),bar=el('span',{className:'prog'}),shot=el('button',{className:'shot',onclick:()=>open(c)},el('img',{alt:'',hidden:true}),el('span',{className:'meta',textContent:info}),bar);
   shot.dataset.k=key('p',c);shot.setAttribute('aria-label',`Mở ${c.name}, ${info}`);let v,over=false;
@@ -109,7 +109,7 @@ function open(c){
   const ref=[`Dựng hiệu ứng tương tự clip mẫu "${c.name}" (id: ${c.id}, thư viện scene).`,c.title,'Trong clip: '+c.detail,'Cách dựng:',...c.how.map((h,i)=>`${i+1}. ${h}`),'','Nội dung cần dựng: '].join('\n');
   show(el('div',{className:'det'},v,el('div',{className:'info'},x(),el('h2',{id:'dt',textContent:c.name}),el('p',{textContent:c.title}),el('p',{className:'dim',textContent:[sec(c.duration),...tagsOf(c)].join(', ')}),st,
     ...H('Trong clip có gì',c.detail),...H('Vì sao hay',c.why),...H('Dùng khi nào',c.use),el('h3',{textContent:'Cách dựng lại'}),el('ol',{},...c.how.map(h=>el('li',{textContent:h}))),...H('Từ khóa',(c.keywords||[]).join(', ')),
-    el('h3',{textContent:'Nguồn'}),el('p',{},link(s.url,s.title),`, từ giây ${c.in.toLocaleString('vi-VN')} đến ${c.out.toLocaleString('vi-VN')}`),c.reason?el('p',{className:'dim',textContent:'Lý do xóa: '+c.reason}):null,
+    el('h3',{textContent:'Nguồn'}),el('p',{},link(s.url,s.title),`, từ giây ${c.in.toLocaleString('vi-VN')} đến ${c.out.toLocaleString('vi-VN')}`),c.reason?el('p',{className:'dim',textContent:'Lý do xóa: '+c.reason}):null,c.state==='Thùng rác'&&c.by?el('p',{className:'dim',textContent:'Người xóa: '+c.by}):null,
     el('div',{className:'row'},...acts(c,()=>d.close()),el('button',{textContent:'Copy cho Claude',onclick:()=>copy(ref,'Đã copy. Dán vào Claude rồi viết tiếp nội dung cần dựng.')}),save))))}
 
 // ===== Gửi link =====
