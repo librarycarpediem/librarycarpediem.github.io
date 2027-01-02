@@ -11,6 +11,8 @@
     ['Blue Glass', 'Chữ trắng xen một dòng nghiêng, tông xanh dương. Bảng kính xanh đêm viền mảnh hoặc vật thể 3D xanh kim loại.', 'DhFl9QBt78P DhEicXPtQZ-'],
     ['Real Estate', 'Video môi giới nhà: chữ nhiều cỡ xếp chồng sau đầu và trước ngực, một từ nghiêng màu chuyển sắc. Chữ gắn lên mái nhà trong cảnh flycam, viên kính mờ, chuyển cảnh nhòe hoặc lóe nắng.',
       'DgpYLI-RCwA DbLDJGzRNLv DgcuGVrRSiD Deg3CWyRy4C DbX8Aa1RJ-Q DafU-rnRiEx Daz6s1XxjWw DZ7R-D8xNhT DYo-hRqRJI4'],
+    ['Bryan Fahim', 'Nền tối ánh xanh tím. Chữ trắng gọn kèm một dòng vàng phát sáng, có lúc là chữ có chân, nằm trước ngực. Thẻ và icon vàng phát sáng.',
+      'DhbElfZvU60 DhqURlXgIrN DhBPO9MIyyV Dg0TCsChKHC DgsoAPWhDGu DgQZn0-vvFm DgNv0gIPshW DgIiVyVvriK DgA2bOQvlJE Df-FLj9grLg Df7n_fXA3AI DfpsRqJv8op DffY3hSgDyi DfVLgbYvBrc DfSilSQgpwg'],
     ['Block Poster', 'Chữ khối hẹp, in hoa thật to, trắng và xanh dương. Nền giấy sáng, ảnh đen trắng, khối 3D đơn giản.', 'DhV1pxdT_s0'],
     ['Paper Collage', 'Chữ không chân xen chữ có chân nghiêng. Ảnh đen trắng cắt dán trên nền giấy, nhãn cam.', 'DhPQJfvtYjf'],
     ['Clean White', 'Chữ đen gọn, một từ xanh dương, caption trong hộp đen nhỏ. Nền trắng, thẻ trắng bo góc, nhân vật 3D.', 'DhXr_ahiK0W'],
