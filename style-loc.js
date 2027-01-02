@@ -4,6 +4,8 @@
   const STYLES = [
     ['Bold Glow', 'Chữ không chân rất đậm, 2 dòng trước ngực: 1 dòng trắng, 1 dòng màu phát sáng. Icon, thẻ bo góc viền sáng cùng màu, nền tối.',
       'DghyCjAThlZ DX0MuRvSFV2 DXo0c5bkn53 DMQN4tms68V DQ2ALrNjjP6 DM5X-WgxK27 DKmiBdfRfW3 DKzYQNkuQo9 DKe3d7cRr4N DHgVUG3x5YV DIwG4gBO36a DCCDVROxzxd DA5yVfuOYtd DBeOvifRURf DG8V0iuRQgv DKE6rFJunpK DbS2vcfyQxx DUDyNkajSDl DhfpYepx2hU'],
+    ['Jayce', 'Chữ in hoa nghiêng rất đậm, 1 màu nhấn (vàng, xanh ngọc, đỏ khi nói vấn đề), dòng phụ trắng nhỏ hoặc viên đen bo tròn. Thẻ bo góc viền trắng, icon lóe sáng khi bật.',
+      'DhiNOXATcM1 DhVVD_RzuDy DgxSXQuzBCu DgaDr4VT7em Df4rc-IzW8N DfxCKDHT5gT DfpJwRgTUA1 DfACLmNzL4B DehE4EtTz79 DeoxE1HzIRb Det9JqFzNp1 DezF6L6TmNM'],
     ['Neon Serif', 'Chữ trắng mảnh xen một từ chữ có chân nghiêng, màu xanh neon phát sáng. Icon trắng đơn giản, nền đen ngả xanh neon.', '1118863101209858069'],
     ['Green Glass', 'Caption nhỏ từng từ giữa ngực. Bảng kính, thẻ và lưới ảnh ánh xanh lá nằm trên đầu hoặc trước ngực.', 'Dhjfk3oIIP2 DhiMJ2OBDAQ Dhgq0Ortvac DgfwOLBoNTO'],
     ['Blue Glass', 'Chữ không chân xen chữ có chân nghiêng. Bảng kính xanh đêm, viền mảnh, nhấn cam.', 'DhFl9QBt78P'],
