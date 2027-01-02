@@ -13,6 +13,8 @@
       'DgpYLI-RCwA DbLDJGzRNLv DgcuGVrRSiD Deg3CWyRy4C DbX8Aa1RJ-Q DafU-rnRiEx Daz6s1XxjWw DZ7R-D8xNhT DYo-hRqRJI4'],
     ['Bryan Fahim', 'Nền tối ánh xanh tím. Chữ trắng gọn kèm một dòng vàng phát sáng, có lúc là chữ có chân, nằm trước ngực. Thẻ và icon vàng phát sáng.',
       'DhbElfZvU60 DhqURlXgIrN DhBPO9MIyyV Dg0TCsChKHC DgsoAPWhDGu DgQZn0-vvFm DgNv0gIPshW DgIiVyVvriK DgA2bOQvlJE Df-FLj9grLg Df7n_fXA3AI DfpsRqJv8op DffY3hSgDyi DfVLgbYvBrc DfSilSQgpwg'],
+    ['Kallaway', 'Nền đen, người nói trong khung bo góc nửa dưới. Tiêu đề trắng đậm kèm dòng nghiêng có chân và gạch đỏ. Thẻ viền trắng phát sáng, nhãn đỏ.',
+      'Dhsb3O5vg1P Dhrk5WCviyZ Dhq7sqsvoHU DhqSf6QPYzw DhpAGd0PeFc Dho3muYOUVv DhoW5y0PpWy DhmbUP7PtJF DhlyHiePaxv DhlI61NvgN4 Dhj2hYCvzKx DhjNUrDvqMt Dhfj2umvSKt DhQMchFOcH_ DhNsLK8xmeT DhK9eeIMoxt DhFzKszMuKQ DhAwXIis3AK'],
     ['Block Poster', 'Chữ khối hẹp, in hoa thật to, trắng và xanh dương. Nền giấy sáng, ảnh đen trắng, khối 3D đơn giản.', 'DhV1pxdT_s0'],
     ['Paper Collage', 'Chữ không chân xen chữ có chân nghiêng. Ảnh đen trắng cắt dán trên nền giấy, nhãn cam.', 'DhPQJfvtYjf'],
     ['Clean White', 'Chữ đen gọn, một từ xanh dương, caption trong hộp đen nhỏ. Nền trắng, thẻ trắng bo góc, nhân vật 3D.', 'DhXr_ahiK0W'],
